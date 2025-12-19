@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marie Joyce Ann Suede | Strategic Executive Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@500;700;800&family=Caveat:wght@500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #18181b; /* Zinc 900 */
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        .font-hand {
+            font-family: 'Caveat', cursive;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #db2777 0%, #18181b 100%); /* Pink 600 to Black */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .tech-grid {
+            /* Architectural Grid Pattern */
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(219, 39, 119, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(219, 39, 119, 0.05) 1px, transparent 1px);
+        }
+
+        @keyframes float {
+            0% { transform: translate(0px, 0px) rotate(0deg); }
+            33% { transform: translate(30px, -50px) rotate(10deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
+        .blob-anim {
+            animation: float 20s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        
+        // --- ICON DEFINITIONS ---
+        // Using explicit function declarations to avoid initialization errors
+
+        function IconLinkedin(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+            );
+        }
+
+        function IconMail(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+            );
+        }
+
+        function IconDownload(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" x2="12" y1="15" y2="3"></line>
+                </svg>
+            );
+        }
+
+        function IconExternalLink(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" x2="21" y1="14" y2="3"></line>
+                </svg>
+            );
+        }
+
+        function IconChevronRight(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <path d="m9 18 6-6-6-6"></path>
+                </svg>
+            );
+        }
+
+        function IconCpu(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <path d="M15 2v2"></path>
+                    <path d="M15 20v2"></path>
+                    <path d="M2 15h2"></path>
+                    <path d="M2 9h2"></path>
+                    <path d="M20 15h2"></path>
+                    <path d="M20 9h2"></path>
+                    <path d="M9 2v2"></path>
+                    <path d="M9 20v2"></path>
+                </svg>
+            );
+        }
+
+        function IconBriefcase(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+            );
+        }
+
+        function IconPenTool(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <path d="m12 19 7-7 3 3-7 7-3-3z"></path>
+                    <path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    <path d="m2 2 7.586 7.586"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+            );
+        }
+
+        function IconBarChart3(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <path d="M3 3v18h18"></path>
+                    <path d="M18 17V9"></path>
+                    <path d="M13 17V5"></path>
+                    <path d="M8 17v-3"></path>
+                </svg>
+            );
+        }
+
+        function IconAward(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <circle cx="12" cy="8" r="7"></circle>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                </svg>
+            );
+        }
+
+        function IconCheckCircle(props) {
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props.className}>
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            );
+        }
+
+        function IconQuote(props) {
+             return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="currentColor" className={props.className}>
+                    <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 7.55228 14.017 7V3H19.017C20.6739 3 22.017 4.34315 22.017 6V15C22.017 16.6569 20.6739 18 19.017 18H16.017V21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 7.55228 5.0166 7V3H10.0166C11.6735 3 13.0166 4.34315 13.0166 6V15C13.0166 16.6569 11.6735 18 10.0166 18H7.0166V21H5.0166Z"></path>
+                </svg>
+            );
+        }
+
+        // --- MAIN APP COMPONENT ---
+
+        function Portfolio() {
+            const [isScrolled, setIsScrolled] = React.useState(false);
+
+            React.useEffect(() => {
+                const handleScroll = () => {
+                    setIsScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const navigation = [
+                { name: 'Home', href: '#home' },
+                { name: 'Services', href: '#services' },
+                { name: 'Case Studies', href: '#work' },
+                { name: 'About', href: '#about' },
+                { name: 'Contact', href: '#contact' },
+            ];
+
+            const servicesList = [
+                {
+                    icon: <IconBriefcase className="w-8 h-8 text-pink-600" />,
+                    title: "Executive Brand Architect",
+                    desc: "Managing high-profile LinkedIn accounts for C-levels. From AI-assisted content drafting to engagement strategy and competitor research.",
+                    tags: ["LinkedIn Growth", "Thought Leadership", "Analytics"]
+                },
+                {
+                    icon: <IconPenTool className="w-8 h-8 text-zinc-800" />,
+                    title: "L&D Visualizer",
+                    desc: "Designing high-stakes workshop materials, facilitator guides, and presentations that align with corporate brand standards.",
+                    tags: ["Curriculum Design", "Visual Assets", "Workshops"]
+                },
+                {
+                    icon: <IconCpu className="w-8 h-8 text-pink-600" />,
+                    title: "Future-Ready OBM",
+                    desc: "Leveraging AI tools like Jasper and ChatGPT to multiply output. Handling complex scheduling, research, and project tracking.",
+                    tags: ["AI Integration", "Project Mgmt", "Efficiency"]
+                }
+            ];
+
+            // --- PROJECTS DATA ---
+            // EDIT HERE: Add new projects or change links below
+            
+            // PROFILE IMAGE SETTING (Try this if local file fails)
+            const profileImage = "profile.jpg";
+            
+            // CERTIFICATION IMAGES
+            const evivveImage = "Evivve Cohort.jpg"; // Automatically linked to your uploaded file
+            const pcaImage = "PCA.jpg"; // Placeholder: Please rename your PCA photo to "PCA.jpg" or paste URL here
+
+            const projectList = [
+                {
+                    category: "Social Media Strategy",
+                    title: "CTO Thought Leadership",
+                    description: "Partnered with a CTO to manage their personal brand. Conducted business intelligence research to identify speakers across APAC/Europe and used AI to generate high-engagement posts on IT and AI trends.",
+                    points: [
+                        "Grew follower base through strategic networking",
+                        "Implemented AI-driven content calendar"
+                    ],
+                    link: "https://www.linkedin.com/in/petrs13/",
+                    linkText: "View Profile",
+                    tools: "Tools: Jasper, LinkedIn Analytics",
+                    color: "pink" // Options: pink, black, mix
+                },
+                {
+                    category: "L&D Asset Design",
+                    title: "Global Corporate Workshops",
+                    description: "Designed end-to-end training materials for high-stakes workshops (e.g., 'Leadership in Action', 'Power Up Your Team'). Created proposals, flyers, and presentation decks that maintained strict brand compliance.",
+                    points: [
+                        "Supported facilitators for PWC Saudi Arabia",
+                        "Gamified learning experience assets"
+                    ],
+                    link: "https://docs.google.com/presentation/d/1KgxH0fCbsLdwLVJXzDlm_lJnEbL8p4D0MCWvCwNiEgc/edit?usp=sharing",
+                    linkText: "View Workshop Deck",
+                    tools: "Tools: Canva, PowerPoint",
+                    color: "black"
+                },
+                {
+                    category: "Visual Design & Collateral",
+                    title: "Marketing Pamphlets & Proposals",
+                    description: "End-to-end creation of marketing materials and business proposals. Translating complex training concepts into visually engaging brochures and pitch decks that drive conversion.",
+                    points: [
+                        "Created professional pamphlets for 'Power Up Your Team'",
+                        "Designed comprehensive workshop proposals"
+                    ],
+                    // UPDATE: Added 'links' array to support multiple files
+                    links: [
+                        { url: "https://www.canva.com/design/DAGmZLj2SXQ/ciFKxtcQJCd0S0NcliES2g/edit?utm_content=DAGmZLj2SXQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", text: "View Creative Portfolio (Canva)" },
+                        { url: "https://docs.google.com/presentation/d/1KgxH0fCbsLdwLVJXzDlm_lJnEbL8p4D0MCWvCwNiEgc/edit?usp=sharing", text: "View Workshop Slides" }
+                    ],
+                    tools: "Tools: Canva, Google Slides",
+                    color: "pink"
+                },
+                {
+                    category: "Multimedia Editing",
+                    title: "Podcast Production",
+                    description: "Technical editing and show notes creation for executive podcasts. Ensuring high-quality audio engineering to support the brand's professional image.",
+                    // This project has a special button, handled in the map below, but data is kept here
+                    isPodcast: true,
+                    link: "https://open.spotify.com/episode/2fr3KJx5ZEcuIFGBOfOetn?si=ed3652423f1447ce",
+                    linkText: "Listen on Spotify",
+                    color: "black"
+                }
+            ];
+
+            // --- TESTIMONIALS DATA ---
+            const testimonials = [
+                {
+                    name: "Petr Sebesta",
+                    role: "CIO as a Service",
+                    quote: "Marie is a strategic partner who understands the intersection of technology and brand building. Her AI-driven content strategy significantly expanded my professional reach across APAC and Europe."
+                }
+            ];
+
+            // --- TOOLS DATA ---
+            const myTools = [
+                "Google Workspace", "Microsoft Word", "Microsoft PowerPoint", "Microsoft Teams", "Microsoft Outlook",
+                "Canva", "ChatGPT", "Gemini", "Audacity", "Deciphr", 
+                "Adobe Podcast", "Adobe Lightroom", "CapCut", "Notion"
+            ];
+
+            // Helper to get color classes based on the project color setting
+            // Updated for Black, Pink, White theme
+            const getColorClasses = (color) => {
+                const colors = {
+                    pink: {
+                        badge: "bg-pink-500/10 text-pink-300 border border-pink-500/20",
+                        hover: "hover:border-pink-500/50 hover:shadow-lg hover:shadow-pink-900/20 hover:-translate-y-1",
+                        titleHover: "group-hover:text-pink-400"
+                    },
+                    black: {
+                        badge: "bg-zinc-700 text-zinc-300 border border-zinc-600",
+                        hover: "hover:border-white/50 hover:shadow-lg hover:shadow-zinc-900/50 hover:-translate-y-1",
+                        titleHover: "group-hover:text-white"
+                    }
+                };
+                return colors[color] || colors.pink;
+            };
+
+            return (
+                <div className="min-h-screen text-zinc-900 selection:bg-pink-100 selection:text-pink-900">
+                    {/* Navigation */}
+                    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-4 border-b border-zinc-100' : 'bg-transparent py-6'}`}>
+                        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+                            <span className="text-2xl font-bold tracking-tight text-black">MJA<span className="text-pink-600">.</span></span>
+                            <div className="hidden md:flex space-x-8">
+                                {navigation.map((item) => (
+                                    <a 
+                                        key={item.name} 
+                                        href={item.href}
+                                        className="text-sm font-medium text-zinc-600 hover:text-pink-600 transition-colors"
+                                    >
+                                        {item.name}
+                                    </a>
+                                ))}
+                            </div>
+                            <a href="#contact" className="px-5 py-2.5 bg-black text-white text-sm font-medium rounded-full hover:bg-zinc-800 transition-colors shadow-lg shadow-zinc-900/10">
+                                Let's Talk
+                            </a>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section id="home" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden tech-grid">
+                        <div className="max-w-7xl mx-auto px-6 relative z-10">
+                            <div className="max-w-3xl">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 border border-pink-100 text-pink-700 text-xs font-semibold uppercase tracking-wider mb-6">
+                                    <span className="w-2 h-2 rounded-full bg-pink-600 animate-pulse"></span>
+                                    Open for C-Level Partnerships
+                                </div>
+                                <h1 className="text-5xl lg:text-7xl font-bold leading-tight mb-8 text-black">
+                                    Strategic Executive Support & <br />
+                                    <span className="gradient-text">AI-Enhanced Growth.</span>
+                                </h1>
+                                <p className="text-xl text-zinc-600 mb-10 max-w-2xl leading-relaxed">
+                                    I partner with C-Suite leaders to amplify their influence and streamline operations. 
+                                    Blending 7+ years of <strong>Learning & Development</strong> expertise with <strong>AI-driven marketing strategies</strong>.
+                                </p>
+                                <div className="flex flex-col sm:flex-row gap-4">
+                                    <a href="#work" className="px-8 py-4 bg-pink-600 text-white rounded-lg font-semibold hover:bg-pink-700 transition-colors shadow-xl shadow-pink-600/20 flex items-center justify-center gap-2">
+                                        View Case Studies <IconChevronRight size={18} />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {/* Decorative background blob */}
+                        <div className="absolute top-0 right-0 -z-10 w-[800px] h-[800px] bg-pink-50/50 rounded-full blur-3xl opacity-60 translate-x-1/3 -translate-y-1/4"></div>
+                    </section>
+
+                    {/* Testimonials (MOVED TO TOP) */}
+                    <section className="py-12 bg-white">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="grid md:grid-cols-1 max-w-2xl mx-auto">
+                                {testimonials.map((t, idx) => (
+                                    <div key={idx} className="bg-white p-8 rounded-2xl border border-zinc-100 relative shadow-sm hover:shadow-md transition-shadow">
+                                        <IconQuote className="text-pink-200 w-12 h-12 absolute top-6 left-6 -z-0" />
+                                        <p className="text-zinc-700 italic mb-6 relative z-10 pt-4 leading-relaxed">"{t.quote}"</p>
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-zinc-500 text-sm">
+                                                {t.name.split(' ').map(n => n[0]).join('')}
+                                            </div>
+                                            <div>
+                                                <div className="font-bold text-zinc-900 text-sm">{t.name}</div>
+                                                <div className="text-zinc-500 text-xs">{t.role}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Value Proposition / Services */}
+                    <section id="services" className="py-24 bg-white">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="text-center max-w-2xl mx-auto mb-16">
+                                <h2 className="text-3xl lg:text-4xl font-bold text-black mb-4">Beyond Administrative Tasks</h2>
+                                <p className="text-zinc-600">
+                                    Most VAs just check boxes. I build systems, design assets, and drive growth using a unique blend of logic and creativity.
+                                </p>
+                            </div>
+
+                            <div className="grid md:grid-cols-3 gap-8">
+                                {servicesList.map((service, idx) => (
+                                    <div key={idx} className="p-8 rounded-2xl bg-zinc-50 hover:bg-white hover:shadow-xl transition-all duration-300 border border-zinc-100 group">
+                                        <div className="mb-6 p-3 bg-white rounded-xl w-fit shadow-sm group-hover:scale-110 transition-transform">{service.icon}</div>
+                                        <h3 className="text-xl font-bold text-zinc-900 mb-3">{service.title}</h3>
+                                        <p className="text-zinc-600 mb-6 leading-relaxed text-sm">{service.desc}</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {service.tags.map(tag => (
+                                                <span key={tag} className="px-2 py-1 text-xs font-medium bg-zinc-200 text-zinc-700 rounded-md">
+                                                    {tag}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Case Studies */}
+                    <section id="work" className="py-24 bg-black text-white">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="flex justify-between items-end mb-16">
+                                <div>
+                                    <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-white">Featured Projects</h2>
+                                    <p className="text-zinc-400 max-w-xl">
+                                        A selection of strategic work delivered for Executives, Startups, and Global Consultancies.
+                                    </p>
+                                </div>
+                                <div className="hidden md:block">
+                                    <button className="text-pink-400 hover:text-pink-300 font-medium flex items-center gap-2">
+                                        View All Work <IconChevronRight size={16} />
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="grid lg:grid-cols-2 gap-10">
+                                
+                                {projectList.map((project, idx) => {
+                                    const style = getColorClasses(project.color);
+                                    
+                                    return (
+                                        <div key={idx} className={`group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 transition-colors ${style.hover}`}>
+                                            <div className="p-8 h-full flex flex-col">
+                                                <div className="flex justify-between items-start mb-6">
+                                                    <div className={`px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wide ${style.badge}`}>
+                                                        {project.category}
+                                                    </div>
+                                                    <IconExternalLink className="text-zinc-500 group-hover:text-white transition-colors" size={20} />
+                                                </div>
+                                                <h3 className={`text-2xl font-bold mb-3 transition-colors text-white ${style.titleHover}`}>{project.title}</h3>
+                                                <p className="text-zinc-400 mb-6 text-sm leading-relaxed">
+                                                    {project.description}
+                                                </p>
+                                                
+                                                {/* Optional Bullet Points */}
+                                                {project.points && (
+                                                    <div className="space-y-2 mb-8">
+                                                        {project.points.map((point, pIdx) => (
+                                                            <div key={pIdx} className="flex items-center gap-2 text-sm text-zinc-300">
+                                                                <IconCheckCircle size={16} className="text-pink-500" />
+                                                                <span>{point}</span>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                )}
+
+                                                {/* Footer: Links or Podcast Button */}
+                                                <div className="mt-auto pt-6 border-t border-zinc-800">
+                                                    {project.isPodcast ? (
+                                                        <a href={project.link} target="_blank" className="inline-flex items-center gap-2 text-sm font-medium text-white bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-full transition-colors">
+                                                            {project.linkText} <IconExternalLink size={14}/>
+                                                        </a>
+                                                    ) : project.links ? (
+                                                        /* MULTIPLE LINKS RENDERER */
+                                                        <div className="flex flex-wrap gap-4">
+                                                            {project.links.map((link, lIdx) => (
+                                                                <div key={lIdx} className="flex items-center">
+                                                                    <a href={link.url} target="_blank" className="text-sm font-medium text-white hover:underline hover:text-pink-300 transition-colors whitespace-nowrap">
+                                                                        {link.text}
+                                                                    </a>
+                                                                    {lIdx < project.links.length - 1 && (
+                                                                        <span className="text-zinc-600 mx-3">|</span>
+                                                                    )}
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    ) : (
+                                                        /* SINGLE LINK RENDERER */
+                                                        <div className="flex gap-4">
+                                                            <a href={project.link} target="_blank" className="text-sm font-medium text-white hover:underline hover:text-pink-300 transition-colors">{project.linkText}</a>
+                                                            <span className="text-zinc-600">|</span>
+                                                            <span className="text-sm text-zinc-500">{project.tools}</span>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+
+                                {/* Summary Card */}
+                                <div className="rounded-2xl bg-gradient-to-br from-pink-600 to-rose-700 p-8 flex flex-col justify-center items-center text-center">
+                                    <h3 className="text-2xl font-bold mb-4 text-white">Ready to elevate your brand?</h3>
+                                    <p className="text-pink-100 mb-8 text-sm">
+                                        I am currently accepting new C-level clients for Q1. Let's discuss your goals.
+                                    </p>
+                                    <a href="#contact" className="px-6 py-3 bg-white text-pink-700 font-bold rounded-lg shadow-lg hover:bg-pink-50 transition-colors w-full sm:w-auto">
+                                        Book a Discovery Call
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* About & Credentials */}
+                    <section id="about" className="py-24 bg-zinc-50">
+                        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+                            <div>
+                                <h2 className="text-3xl lg:text-4xl font-bold text-black mb-6">Where Logic Meets Creativity.</h2>
+                                <div className="space-y-6 text-zinc-600 leading-relaxed">
+                                    <p>
+                                        With a background in <strong>Mathematics Education</strong>, I don't just "post content"—I analyze it. I approach every project with analytical precision, ensuring that creativity is backed by data.
+                                    </p>
+                                    <p>
+                                        My career began in the classroom, teaching me how to break down complex ideas (Curriculum Design). Today, I apply that same logic to <strong>Executive Support</strong> and <strong>Social Media Management</strong>. 
+                                    </p>
+                                    <p>
+                                        Whether I am facilitating a gamified workshop for PWC or drafting an AI-enhanced article for a CTO, my goal is the same: <strong>Clarity, Efficiency, and Impact.</strong>
+                                    </p>
+                                </div>
+                                <div className="mt-8 grid grid-cols-2 gap-4">
+                                    <div className="flex items-center gap-3 p-4 bg-white rounded-lg border border-zinc-200 shadow-sm">
+                                        <IconAward className="text-pink-500" />
+                                        <div>
+                                            <div className="font-bold text-zinc-900">7+ Years</div>
+                                            <div className="text-xs text-zinc-500">L&D Experience</div>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-3 p-4 bg-white rounded-lg border border-zinc-200 shadow-sm">
+                                        <IconBarChart3 className="text-black" />
+                                        <div>
+                                            <div className="font-bold text-zinc-900">Data-Driven</div>
+                                            <div className="text-xs text-zinc-500">Math Background</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                {/* NEW TOOLS SECTION */}
+                                <div className="mt-8">
+                                    <h3 className="text-sm font-bold text-black uppercase tracking-wide mb-4">Tech Stack & Tools</h3>
+                                    <div className="flex flex-wrap gap-2">
+                                        {myTools.map((tool, idx) => (
+                                            <span key={idx} className="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 rounded-full text-xs font-medium shadow-sm hover:border-pink-300 transition-colors cursor-default">
+                                                {tool}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {/* BENTO GRID IMAGES */}
+                            <div className="relative flex flex-col gap-4">
+                                {/* Profile Image */}
+                                <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl relative z-10 border-2 border-zinc-100">
+                                    <img 
+                                        src={profileImage}
+                                        alt="Marie Joyce Ann Suede" 
+                                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                        onError={(e) => {
+                                            if (e.target.src.endsWith('profile.jpg')) { e.target.src = 'profile.png'; } 
+                                            else if (e.target.src.endsWith('profile.png')) { e.target.src = 'profile.jpeg'; }
+                                            else { e.target.onerror = null; e.target.src = "https://ui-avatars.com/api/?name=Marie+Joyce+Ann+Suede&background=0f172a&color=fff&size=512&font-size=0.33"; }
+                                        }}
+                                    />
+                                    {/* Decorative Overlay */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                                </div>
+                                
+                                {/* Certification Grid */}
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="relative group overflow-hidden rounded-xl border border-zinc-100 shadow-lg">
+                                        <img 
+                                            src={evivveImage} 
+                                            alt="Evivve Certification" 
+                                            className="w-full h-32 object-cover group-hover:scale-110 transition-transform duration-500"
+                                        />
+                                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center">
+                                            <span className="text-white text-xs font-bold">Evivve Certified</span>
+                                        </div>
+                                    </div>
+                                    <div className="relative group overflow-hidden rounded-xl border border-zinc-100 shadow-lg">
+                                        <img 
+                                            src={pcaImage} 
+                                            alt="PCA / PWC Event" 
+                                            className="w-full h-32 object-cover group-hover:scale-110 transition-transform duration-500"
+                                            onError={(e) => { e.target.style.display='none'; }} 
+                                        />
+                                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center">
+                                            <span className="text-white text-xs font-bold">Industry Event</span>
+                                        </div>
+                                        {/* Fallback Text if Image Missing */}
+                                        <div className="absolute inset-0 -z-10 flex items-center justify-center bg-zinc-100 text-zinc-400 text-xs">
+                                            Image Pending
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Decorative floating element */}
+                                <div className="absolute -top-6 -right-6 w-24 h-24 bg-pink-100 rounded-full blur-2xl -z-10 opacity-60"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer / Contact */}
+                    <section id="contact" className="py-20 bg-white border-t border-zinc-100">
+                        <div className="max-w-4xl mx-auto px-6 text-center">
+                            <h2 className="text-3xl font-bold text-black mb-8">Let's build your brand.</h2>
+                            <div className="flex flex-col md:flex-row justify-center gap-6 mb-12">
+                                <a href="mailto:mjagsuede@gmail.com" className="flex items-center justify-center gap-3 px-8 py-4 bg-black text-white rounded-xl hover:bg-zinc-800 transition-all hover:-translate-y-1 shadow-lg">
+                                    <IconMail size={20} />
+                                    <span>mjagsuede@gmail.com</span>
+                                </a>
+                                <a href="https://www.linkedin.com/in/mariejoyceannsuede" target="_blank" className="flex items-center justify-center gap-3 px-8 py-4 bg-pink-600 text-white rounded-xl hover:bg-pink-700 transition-all hover:-translate-y-1 shadow-lg shadow-pink-200">
+                                    <IconLinkedin size={20} />
+                                    <span>Connect on LinkedIn</span>
+                                </a>
+                            </div>
+                            <p className="text-zinc-400 text-sm">
+                                &copy; 2024 Marie Joyce Ann Suede. Based in Pasig City, Philippines. <br/>
+                                Serving clients Globally (APAC & Europe).
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Portfolio />);
+    </script>
+</body>
+</html>
